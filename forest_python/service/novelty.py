@@ -38,8 +38,6 @@ def make_split(max_depth: int) -> Callable[[Any], Tuple]:
         if isinstance(dp, dict) and "data" in dp and "ranges" in dp:
             data = dp["data"]
             depth = dp.get("depth", 0)
-            if len(data) <= 1:
-                return (dict(dp, depth=depth),)
             if not data:
                 return (dict(dp, depth=depth),)
             if depth == max_depth:
@@ -61,18 +59,6 @@ def batch(dp: Dict[str, Any], _i: int) -> Dict[str, Any]:
 def avg(depths: Iterable[float]) -> float:
     depths = list(depths)
     return sum(depths) / len(depths)
-
-
-def harmonic_num(n: int) -> float:
-    return sum(1.0 / i for i in range(1, n + 1))
-
-
-def average_path_length_c(n: int) -> float:
-    if n < 2:
-        return 0.0
-    if n == 2:
-        return 1.0
-    return 2.0 * harmonic_num(n - 1) - 2.0 * (n - 1) / n
 
 
 def anomaly_score(

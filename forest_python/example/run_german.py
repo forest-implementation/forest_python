@@ -12,7 +12,7 @@ import random
 from typing import List, Tuple
 
 from forest_python.forest import Forest
-from forest_python.service import novelty, outlier, robust
+from forest_python.service import novelty, robust
 from forest_python.service.hacko import h
 from forest_python.example.csv_loader import load_csv
 from forest_python.example.array_splitter import split
@@ -21,7 +21,7 @@ from forest_python.example.array_splitter import split
 def anomaly_score_map(forest: List, x: List[float], batch_size: int) -> Tuple[List[float], float]:
     depths = [
         node["depth"] + h(len(node["data"]))
-        for node in Forest.evaluate(forest, x, outlier.decision)
+        for node in Forest.evaluate(forest, x, novelty.decision)
     ]
     score = novelty.anomaly_score(depths, batch_size)
     return x, score

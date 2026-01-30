@@ -1,7 +1,6 @@
 from .common import remove_at_index, take_dimension
 from .novelty import (
     anomaly_score as novelty_anomaly_score,
-    average_path_length_c,
     batch as novelty_batch,
     decision as novelty_decision,
     make_split as novelty_make_split,
@@ -19,7 +18,6 @@ __all__ = [
     "remove_at_index",
     "take_dimension",
     "novelty_anomaly_score",
-    "average_path_length_c",
     "novelty_batch",
     "novelty_decision",
     "novelty_make_split",

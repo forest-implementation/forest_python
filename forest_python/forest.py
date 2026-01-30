@@ -22,14 +22,6 @@ class INode:
             )
         if len(res) == 1:
             (carrier,) = res
-            if (
-                isinstance(carrier, dict)
-                and "ranges" in carrier
-                and isinstance(carrier.get("data"), list)
-                and len(carrier["data"]) == 1
-            ):
-                carrier = dict(carrier)
-                carrier["data"] = carrier["data"][0]
             return INode(carrier=carrier)
         raise ValueError(f"Unexpected split_data_fun result: {res}")
 

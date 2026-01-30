@@ -6,9 +6,12 @@ from forest_python.service import novelty, outlier
 
 def test_make_split_singleton():
     split = novelty.make_split(5)
-    assert split({"data": [[5]], "ranges": [(-10, 10)]}) == (
-        {"data": [[5]], "ranges": [(-10, 10)], "depth": 0},
-    )
+    carrier, left, right = split({"data": [[5]], "ranges": [(-10, 10)]})
+    assert carrier == (0, 0.0)
+    assert left["data"] == []
+    assert right["data"] == [[5]]
+    assert left["depth"] == 1
+    assert right["depth"] == 1
 
 
 def test_from_data_novelty_structure():
@@ -18,7 +21,8 @@ def test_from_data_novelty_structure():
     assert tree.carrier[0] == 0
     assert tree.carrier[1] == 2.0
     leaves = INode.leaves(tree)
-    assert sorted([leaf["data"][0] for leaf in leaves]) == [1, 2, 3]
+    points = [point[0] for leaf in leaves for point in leaf["data"]]
+    assert sorted(points) == [1, 2, 3]
 
 
 def test_clanek_data_scores_ordering():
