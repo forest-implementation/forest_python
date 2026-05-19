@@ -13,6 +13,7 @@ from .outlier import (
 )
 from . import robust
 from .hacko import h
+from .old_hacko import c as old_hacko_c
 
 __all__ = [
     "remove_at_index",
@@ -27,4 +28,5 @@ __all__ = [
     "outlier_make_split",
     "robust",
     "h",
+    "old_hacko_c",
 ]
