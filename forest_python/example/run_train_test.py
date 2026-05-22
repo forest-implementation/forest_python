@@ -210,6 +210,20 @@ def main() -> None:
     print(f"{'mean':>10} | {m_md:>8.4f} | {m_sd:>8.4f} | {m_sp:>10.6f} | {m_s:>10.6f}")
     print(f"{'std':>10} | {s_md:>8.4f} | {s_sd:>8.4f} | {s_sp:>10.6f} | {s_s:>10.6f}")
 
+    output_dir = os.path.join(PROJECT_ROOT, "data_results")
+    os.makedirs(output_dir, exist_ok=True)
+    out_path = os.path.join(output_dir, f"{dataset_name}_probe_results.csv")
+
+    with open(out_path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["batch_size", "mean_d", "std_d", "s_prime", "s"])
+        for i, bs in enumerate(batch_sizes):
+            writer.writerow([bs, all_mean_d[i], all_std_d[i], all_s_prime[i], all_s[i]])
+        writer.writerow(["mean", m_md, m_sd, m_sp, m_s])
+        writer.writerow(["std", s_md, s_sd, s_sp, s_s])
+
+    print(f"\nResults saved to {out_path}")
+
 
 if __name__ == "__main__":
     main()
