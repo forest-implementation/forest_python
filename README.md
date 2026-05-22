@@ -1,5 +1,15 @@
 # forest_python
 
+Tady jsi v branchi youden
+
+musis mit 
+data/TEVA
+data/TRVA
+
+a musis mit zscore a zscore_parameters
+z projektu
+https://github.com/chazzka/depth_estimation
+
 ## Setup (venv)
 ```
 cd forest_python
